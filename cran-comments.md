@@ -31,18 +31,24 @@ submission is version 2.0.0.
   mediators in `gmedsens()`, missing-value handling); see NEWS.md for the full
   list and for the behaviour changes.
 
+## Maintainer
+
+The maintainer e-mail address changed from the one used for version 0.1.1
+(jxc864@case.edu) to cho.jangik@gmail.com. The maintainer is the same person,
+Jang Ik Cho.
+
 ## Test environments
 
-* Linux (Ubuntu 24.04), R 4.3.3: `R CMD check` (see results below).
-* [[add: local macOS, win-builder, R-hub, etc. once run]]
+* Linux (Ubuntu 24.04), R 4.3.3: `R CMD check --run-donttest` on the built
+  tarball, including the `\donttest{}` examples, the tests and both vignettes.
+* [[add: win-builder (R-devel and R-release), macOS; one line each, once run]]
 
 ## R CMD check results
 
-* Linux, R 4.3.3: 0 errors | 0 warnings | 1 note. The only note was that the
-  Suggested package `mediation` was not installed on the build machine.
-* [[add results from win-builder / macOS / R-hub]]
+* Linux, R 4.3.3: 0 errors | 0 warnings | 1 note. The note is that the
+  Suggested package `mediation` was not installed on the check machine.
+* [[add the win-builder / macOS results, e.g. "0 errors | 0 warnings | 0 notes"]]
 
 ## Downstream dependencies
 
-* None (this package has no reverse dependencies on CRAN, as it was
-  previously archived).
+* None. There are no reverse dependencies, as the package was archived.

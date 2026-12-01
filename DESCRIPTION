@@ -16,6 +16,8 @@ Description: Conducts causal mediation and path analysis for multiple
     functions default to using the entire (complete case) sample as the
     reference group unless a different reference group is specified.
 License: GPL-2 | GPL-3
+URL: https://github.com/jangikcho/gmediation
+BugReports: https://github.com/jangikcho/gmediation/issues
 Encoding: UTF-8
 LazyLoad: true
 LazyData: true

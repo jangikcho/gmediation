@@ -22,8 +22,8 @@ devtools::build()                      # creates gmediation_2.0.0.tar.gz
 
 Before submitting:
 
-1. Fill in the `[[...]]` placeholders in `cran-comments.md` (reason for the
-   2020 archival, test environments and check results).
+1. Fill in the test-environment and check-result lines in `cran-comments.md`
+   (the archival explanation is already written).
 2. Confirm `Authors@R` / maintainer e-mail in `DESCRIPTION` is an address you
    can receive mail at (CRAN confirms by e-mail).
 3. Note that `R CMD check` examples run `\donttest{}` code only with
