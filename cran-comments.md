@@ -41,13 +41,17 @@ Jang Ik Cho.
 
 * Linux (Ubuntu 24.04), R 4.3.3: `R CMD check --run-donttest` on the built
   tarball, including the `\donttest{}` examples, the tests and both vignettes.
-* [[add: win-builder (R-devel and R-release), macOS; one line each, once run]]
+* macOS (Apple silicon), local `devtools::check(args = c("--as-cran", "--run-donttest"))`.
+* Windows Server 2022 (win-builder), R-devel (2026-11-17 r90926 ucrt).
 
 ## R CMD check results
 
 * Linux, R 4.3.3: 0 errors | 0 warnings | 1 note. The note is that the
   Suggested package `mediation` was not installed on the check machine.
-* [[add the win-builder / macOS results, e.g. "0 errors | 0 warnings | 0 notes"]]
+* macOS: 0 errors | 0 warnings | 0 notes.
+* win-builder, R-devel: 0 errors | 0 warnings | 1 note. The note is
+  "New submission / Package was archived on CRAN": gmediation 0.1.1 was
+  archived on 2020-05-19, and the reasons are explained and addressed above.
 
 ## Downstream dependencies
 
