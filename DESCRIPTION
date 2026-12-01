@@ -5,7 +5,7 @@ Version: 2.0.0
 Authors@R: c(
     person("Jang Ik", "Cho", email = "cho.jangik@gmail.com", role = c("aut", "cre")),
     person("Jeffrey", "Albert", role = "aut"),
-    person("Fang", "Wang", email = "fxw176@case.edu", role = "aut"))
+    person("Fang", "Wang", email = "fxw176@case.edu", role = "ctb"))
 Description: Conducts causal mediation and path analysis for multiple
     mediators arranged in up to two stages. The function gmediate() estimates
     individual path effects, first- and second-stage mediator effects, and
