@@ -28,12 +28,10 @@ test_that("a specific pair gives the same curves as the matching part of ALL", {
   expect_null(single$second.stage)
 })
 
-test_that("gmedsens is reproducible and keeps the user's random numbers", {
+test_that("gmedsens is reproducible with a seed", {
   m <- bin_models()
-  set.seed(8)
-  before <- .Random.seed
   a <- run_gmedsens(m, assumvars = c("dmftd", "brush"))
-  expect_identical(.Random.seed, before)
+  expect_identical(a$settings$seed, 1234)
   b <- run_gmedsens(m, assumvars = c("dmftd", "brush"))
   expect_identical(a$curves, b$curves)
 })

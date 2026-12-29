@@ -14,7 +14,7 @@ fixes. Changes were made in three stages, each verified before the next:
    empty PDF that 1.0.0 left behind on an error).
 2. **Stage B** - bug fixes and input validation (missing values scoped to model
    variables, convergence check over all mediators, RR scale, negative-binomial
-   dispersion, vectorised discrete draws, restoring the random seed, ...).
+   dispersion, vectorised discrete draws, seeding only on request, ...).
 3. **Stage C** - `gmedsens()` shares bootstrap samples and model fits across
    assumption pairs; binary second-stage correction fixed.
 
@@ -163,8 +163,10 @@ verification against 1.0.0 are in `DEVELOPMENT.md` (source repository only).
   variables). Version 1 removed every row with a missing value in *any* column
   of `data` (one unused all-`NA` column left 5 of 205 rows). Sample sizes, and
   hence estimates, change when unused columns contain `NA`.
-* **The user's random seed is restored** after each call (`seed` still makes
-  the analysis reproducible).
+* **Seeding.** From 2.0.1 `seed` defaults to `NULL` (no seed is set, results
+  follow the user's `set.seed()`); a number is passed to `set.seed()`. The
+  package does not touch `.Random.seed` (CRAN policy). The seed used is kept
+  in `settings$seed`.
 
 ### Bug fixes (numbers change)
 

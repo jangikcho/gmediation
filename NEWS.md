@@ -9,9 +9,13 @@ Changes made in response to the CRAN review of 2.0.0.
   they default to `NULL` (nothing is written). Use `c("true", folder)` to
   save files, for example `c("true", tempdir())`; the old default
   `c("false", "")` is still accepted.
-* The package no longer assigns into the global environment. The random
-  number state is saved and restored with `withr::local_seed()` (new import:
-  withr) instead of by editing `.Random.seed`.
+* The package no longer assigns into the global environment or touches
+  `.Random.seed`. The default of `seed` is now `NULL` (it was 443095): no
+  seed is set and results follow the user's own `set.seed()`. A number is
+  passed to `set.seed()`, which resets the session's random number stream.
+  The seed used is stored in `settings$seed` of the result. Pass the same
+  `seed` (with the same `boots`, `refmult` and `cluster`) to reproduce
+  results.
 * The Description field cites Albert et al. (2019)
   <doi:10.1177/0962280218776483>, the paper describing the method.
 
@@ -45,7 +49,6 @@ several bugs. It supersedes version 0.1.1, which was archived in 2020.
   confidence limits, and p-values test the log ratio against 0.
 * With `cluster`, whole clusters are resampled with equal probability.
 * Missing values are removed only from the variables that are used.
-* The random seed of the user is restored after each call.
 
 ## Bug fixes
 

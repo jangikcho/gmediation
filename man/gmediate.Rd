@@ -12,7 +12,7 @@ gmediate(
   expos,
   ref = "entire sample",
   refmult = 100,
-  seed = 443095,
+  seed = NULL,
   boots = 499,
   cluster = NULL,
   xcorrv = c(0, 0.5, 0.9),
@@ -46,9 +46,14 @@ variable name", c(reference group value))}.}
 \item{refmult}{numeric multiplier used to increase the number of Monte
 Carlo draws taken from the reference group, to reduce Monte Carlo error.}
 
-\item{seed}{seed used to generate bootstrap samples. The state of the
-random number generator is restored when the function returns; use
-\code{NULL} to leave the generator untouched.}
+\item{seed}{seed used to generate the bootstrap samples. The default,
+\code{NULL}, does not set a seed: results then depend on the current
+state of R's random number generator, so call \code{set.seed()} first (or
+give a number here) to make them reproducible. A number is passed to
+\code{set.seed()}, which resets the session's random number stream; the
+same seed with the same data, \code{boots}, \code{refmult} and
+\code{cluster} gives the same results. The seed used is stored in
+\code{settings$seed}.}
 
 \item{boots}{number of bootstrap samples to generate.}
 

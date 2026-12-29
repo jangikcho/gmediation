@@ -133,7 +133,7 @@ Arguments used above:
 - `expos = c("ses", 1)` : `ses` is the exposure variable and `ses = 1` is
   the exposed group / `ses = 0` is the unexposed group
 - `ref` : not specified, so the default `"entire sample"` is used
-- `seed` : the seed used for bootstrap samples
+- `seed` : the seed used for bootstrap samples (default `NULL`: no seed is set, so use `set.seed()` or give a number to reproduce results)
 - `boots` : number of bootstrap samples used for the confidence interval
 - `cluster` : if the data has clusters, the cluster variable can be used to
   get cluster bootstrap samples (not used in this example, so standard

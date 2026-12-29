@@ -291,18 +291,21 @@ gm_check_args <- function(scale, boots, CIPCT, decomp, refmult, xcorrv) {
   invisible(TRUE)
 }
 
-#' Seed the random number generator for the duration of the calling function
+#' Seed the random number generator when the user asks for it
 #'
-#' Uses [withr::local_seed()], which sets the seed and puts the user's random
-#' number state back when the calling function exits. Call it once near the
-#' top of the exported function; nothing is written to the global
-#' environment by this package.
-#' @param seed seed value; `NULL` leaves the random number generator alone.
-#' @param .local_envir frame of the calling function (the default).
+#' With `seed = NULL` (the default of the exported functions) the random
+#' number generator is left alone, so results follow the user's own
+#' `set.seed()`. A non-`NULL` seed is passed to [set.seed()], as in CRAN's
+#' recommended pattern; the random number state of the session is therefore
+#' advanced from that seed, which the documentation of `seed` says.
+#' @param seed `NULL`, or a single finite number.
 #' @noRd
-gm_set_seed <- function(seed, .local_envir = parent.frame()) {
-  force(.local_envir)
-  if (!is.null(seed)) withr::local_seed(seed, .local_envir = .local_envir)
+gm_set_seed <- function(seed) {
+  if (is.null(seed)) return(invisible(NULL))
+  if (!is.numeric(seed) || length(seed) != 1L || !is.finite(seed)) {
+    stop("'seed' must be NULL or a single finite number.", call. = FALSE)
+  }
+  set.seed(seed)
   invisible(NULL)
 }
 

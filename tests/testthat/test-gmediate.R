@@ -20,17 +20,28 @@ test_that("gmediate returns a classed object and prints nothing by itself", {
   expect_output(print(res), "Individual Path|Total")
 })
 
-test_that("gmediate is reproducible and leaves the user's random numbers alone", {
+test_that("gmediate is reproducible with a seed and records it", {
   m <- bin_models()
-  set.seed(42)
-  before <- .Random.seed
-  a <- run_gmediate(m)
-  expect_identical(.Random.seed, before)
-  b <- run_gmediate(m)
+  a <- run_gmediate(m, seed = 1234)
+  b <- run_gmediate(m, seed = 1234)
   expect_identical(a$indiv.path, b$indiv.path)
   expect_identical(a$boot.est, b$boot.est)
+  expect_identical(a$settings$seed, 1234)
   c2 <- run_gmediate(m, seed = 99)
   expect_false(identical(a$boot.est, c2$boot.est))
+})
+
+test_that("gmediate does not set a seed by default", {
+  m <- bin_models()
+  # seed = NULL: results follow the user's own set.seed()
+  set.seed(42); a <- run_gmediate(m, seed = NULL)
+  set.seed(42); b <- run_gmediate(m, seed = NULL)
+  expect_identical(a$boot.est, b$boot.est)
+  expect_null(a$settings$seed)
+  set.seed(43); c2 <- run_gmediate(m, seed = NULL)
+  expect_false(identical(a$boot.est, c2$boot.est))
+  expect_null(formals(gmediate)$seed)
+  expect_null(formals(gmedsens)$seed)
 })
 
 test_that("gmediate path effects add up to the total effect", {

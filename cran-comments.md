@@ -13,8 +13,9 @@
   the user supplies a folder. Examples, vignettes and tests write only to
   `tempdir()` (or a temporary folder that is removed afterwards).
 * Global environment (`R/setup.R`): the package no longer assigns into
-  `.GlobalEnv` or edits `.Random.seed`; the seed is set and restored with
-  `withr::local_seed()`.
+  `.GlobalEnv` or touches `.Random.seed`. `seed` now defaults to `NULL`
+  (no seed is set); a number is passed to `set.seed()` and this is documented.
+  Examples, vignettes and tests set the seed explicitly.
 * The Description field now cites Albert et al. (2019)
   <doi:10.1177/0962280218776483>. The sensitivity analysis implemented in
   `gmedsens()` has no published reference yet.

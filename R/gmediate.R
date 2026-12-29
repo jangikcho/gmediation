@@ -49,9 +49,14 @@
 #'   variable name", c(reference group value))}.
 #' @param refmult numeric multiplier used to increase the number of Monte
 #'   Carlo draws taken from the reference group, to reduce Monte Carlo error.
-#' @param seed seed used to generate bootstrap samples. The state of the
-#'   random number generator is restored when the function returns; use
-#'   \code{NULL} to leave the generator untouched.
+#' @param seed seed used to generate the bootstrap samples. The default,
+#'   \code{NULL}, does not set a seed: results then depend on the current
+#'   state of R's random number generator, so call \code{set.seed()} first (or
+#'   give a number here) to make them reproducible. A number is passed to
+#'   \code{set.seed()}, which resets the session's random number stream; the
+#'   same seed with the same data, \code{boots}, \code{refmult} and
+#'   \code{cluster} gives the same results. The seed used is stored in
+#'   \code{settings$seed}.
 #' @param boots number of bootstrap samples to generate.
 #' @param cluster the cluster variable used for cluster bootstrap resampling,
 #'   if applicable. Default is \code{NULL} (individual-level resampling).
@@ -130,7 +135,7 @@
 #' @importFrom MASS glm.nb rnegbin
 #' @export
 gmediate <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sample",
-                     refmult = 100, seed = 443095, boots = 499, cluster = NULL,
+                     refmult = 100, seed = NULL, boots = 499, cluster = NULL,
                      xcorrv = c(0, 0.5, 0.9), scale = "MeanDiff", CIPCT = 95,
                      decomp = 2, table_out = NULL) {
   envir <- parent.frame()
@@ -183,7 +188,7 @@ gmediate <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sam
            model.fit = model_fit,
            settings = list(expos = expos, y = spec$y, n = nrow(gdata), boots = boots,
                            ref = ref, refmult = refmult, scale = scale,
-                           cluster = cluster, CIPCT = CIPCT))),
+                           cluster = cluster, CIPCT = CIPCT, seed = seed))),
     class = "gmediate"
   )
 }

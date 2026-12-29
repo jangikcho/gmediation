@@ -52,9 +52,14 @@
 #'   variable name", c(reference group value))}.
 #' @param refmult numeric multiplier used to increase the number of Monte
 #'   Carlo draws taken from the reference group, to reduce Monte Carlo error.
-#' @param seed seed used to generate bootstrap samples. The state of the
-#'   random number generator is restored when the function returns; use
-#'   \code{NULL} to leave the generator untouched.
+#' @param seed seed used to generate the bootstrap samples. The default,
+#'   \code{NULL}, does not set a seed: results then depend on the current
+#'   state of R's random number generator, so call \code{set.seed()} first (or
+#'   give a number here) to make them reproducible. A number is passed to
+#'   \code{set.seed()}, which resets the session's random number stream; the
+#'   same seed with the same data, \code{boots}, \code{refmult} and
+#'   \code{cluster} gives the same results. The seed used is stored in
+#'   \code{settings$seed}.
 #' @param boots number of bootstrap samples to generate.
 #' @param cluster the cluster variable used for cluster bootstrap resampling,
 #'   if applicable. Default is \code{NULL} (individual-level resampling).
@@ -168,7 +173,7 @@
 #' @importFrom utils write.csv
 #' @export
 gmedsens <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sample",
-                     refmult = 10, seed = 443095, boots = 499, cluster = NULL,
+                     refmult = 10, seed = NULL, boots = 499, cluster = NULL,
                      decomp = 2, CIPCT = 95, xcorrv = c(-0.9, 0, 0.5, 0.9),
                      scale = "MeanDiff", deltsi = 0.05, tol = 0.0001, tolx = 0.0001,
                      assumvars = "ALL", g = 1, n_rows = 1, n_cols = 1, ndig = 4,
@@ -241,7 +246,8 @@ gmedsens <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sam
          settings = list(expos = expos, y = spec$y, n = nrow(gdata), boots = boots,
                          ref = ref, refmult = refmult, scale = scale, cluster = cluster,
                          CIPCT = CIPCT, g = g, xcorrv = xcorrv, deltsi = deltsi,
-                         assumvars = assumvars, n_rows = n_rows, n_cols = n_cols),
+                         assumvars = assumvars, n_rows = n_rows, n_cols = n_cols,
+                         seed = seed),
          files = files),
     class = "gmedsens"
   )
