@@ -20,7 +20,7 @@
       print(run_gmediate(bin_models(), xcorrv = 0.5, boots = 3))
     Output
       ----------------------------------------
-      Causal Mediation Sensitivity Analysis 
+      Causal Mediation Analysis 
       Exposure ('exposed' value): ses(1)
       Final Outcome: dmftd 
       Sample Size Used: 205 

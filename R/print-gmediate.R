@@ -11,7 +11,7 @@
 print.gmediate <- function(x, ...) {
   s <- x$settings
   cat("----------------------------------------\n")
-  cat("Causal Mediation Sensitivity Analysis", "\n")
+  cat("Causal Mediation Analysis", "\n")
   cat("Exposure ('exposed' value):", paste0(s$expos[1], "(", s$expos[2], ")", "\n"))
   cat("Final Outcome:", s$y, "\n")
   cat("Sample Size Used:", s$n, "\n")

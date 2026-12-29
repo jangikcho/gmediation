@@ -2,6 +2,7 @@
 
 Changes made in response to the CRAN review of 2.0.0.
 
+* `print()` of a `"gmediate"` result is now headed "Causal Mediation Analysis" (it was wrongly headed "Causal Mediation Sensitivity Analysis").
 * `gmedsens()` no longer prints its report with `print()`. The report is now
   issued with `message()`, so it can be silenced with `print_report = FALSE`
   or `suppressMessages()`. `print()` of a `"gmedsens"` object is unchanged.
