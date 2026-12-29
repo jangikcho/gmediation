@@ -111,10 +111,11 @@ verification against 1.0.0 are in `DEVELOPMENT.md` (source repository only).
   * `res <- gmediate(...)` no longer prints. Type `res` or `print(res)` to
     see the settings and tables, as before.
   * `gmedsens()` is the exception: its report (settings, the paths of the CSV
-    tables and of the plots PDF) is always printed when the analysis
-    finishes, even if the result is assigned, because the report says where
-    the results were written. Use the new argument `print_report = FALSE` to
-    suppress it; `print(res)` shows it again.
+    tables and of the plots PDF) is shown when the analysis finishes, even
+    if the result is assigned, because the report says where the results
+    were written. From 2.0.1 it is issued with `message()`; use the argument
+    `print_report = FALSE` or `suppressMessages()` to suppress it;
+    `print(res)` shows it again.
 * **Return value of `gmedsens()`.** It used to return `NULL`. It now returns
   a `"gmedsens"` list with `path`, `first.stage` and `second.stage` (the
   tables written to the CSV files), `curves` (every plotted curve, in long

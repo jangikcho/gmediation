@@ -49,7 +49,9 @@
 #'   variable name", c(reference group value))}.
 #' @param refmult numeric multiplier used to increase the number of Monte
 #'   Carlo draws taken from the reference group, to reduce Monte Carlo error.
-#' @param seed seed used to generate bootstrap samples.
+#' @param seed seed used to generate bootstrap samples. The state of the
+#'   random number generator is restored when the function returns; use
+#'   \code{NULL} to leave the generator untouched.
 #' @param boots number of bootstrap samples to generate.
 #' @param cluster the cluster variable used for cluster bootstrap resampling,
 #'   if applicable. Default is \code{NULL} (individual-level resampling).
@@ -68,11 +70,12 @@
 #'   decompositions of the total exposure effect is used to define path
 #'   effects; the ordering of mediators in the specified models also
 #'   generally affects the decomposition.
-#' @param table_out a length-2 character vector controlling whether the
-#'   summary tables are written to disk. The first element is \code{"true"}
-#'   or \code{"false"} (the default), and the second is the directory in
-#'   which to write the Excel workbook \code{gmediate_summary_tables.xlsx}
-#'   (created if it does not exist) when the first element is \code{"true"}.
+#' @param table_out controls whether the summary tables are written to disk.
+#'   The default, \code{NULL}, writes nothing. To save the tables, give a
+#'   length-2 character vector \code{c("true", folder)}: the Excel workbook
+#'   \code{gmediate_summary_tables.xlsx} is written to \code{folder}
+#'   (created if it does not exist). No default folder is used; for example
+#'   \code{table_out = c("true", tempdir())}.
 #'
 #' @return An object of class \code{"gmediate"}: a list with the following
 #'   components. Nothing is printed when the result is assigned; use
@@ -129,7 +132,7 @@
 gmediate <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sample",
                      refmult = 100, seed = 443095, boots = 499, cluster = NULL,
                      xcorrv = c(0, 0.5, 0.9), scale = "MeanDiff", CIPCT = 95,
-                     decomp = 2, table_out = c("false", "")) {
+                     decomp = 2, table_out = NULL) {
   envir <- parent.frame()
 
   # ---- set-up and validation -------------------------------------------
@@ -138,8 +141,7 @@ gmediate <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sam
   gm_check_convergence(model.y, model.m1, model.m2, n1, n2)
   ref <- gm_normalise_ref(ref)
   gm_check_args(scale, boots, CIPCT, decomp, refmult, xcorrv)
-  restore_seed <- gm_set_seed(seed)
-  on.exit(restore_seed(), add = TRUE)
+  gm_set_seed(seed)
 
   spec <- gm_model_spec(model.y, model.m1, model.m2, n1, n2)
   gm_check_spec(spec, expos)

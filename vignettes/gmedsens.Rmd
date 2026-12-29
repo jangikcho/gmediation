@@ -322,8 +322,8 @@ unchanged.
 
 `gmedsens()` returns an object of class `"gmedsens"` (with the tables
 `path`, `first.stage`, `second.stage`, the plotted `curves` and the
-`settings` used). The report shown above is printed when the analysis finishes, even when
-you assign the result (use `print_report = FALSE` to suppress it); it lists
+`settings` used). The report shown above is shown as a message when the analysis finishes, even when
+you assign the result (use `print_report = FALSE` or `suppressMessages()` to suppress it); it lists
 the files written and where, and `print(result)` shows it again. See `?gmedsens` for full details of each argument.
 
 ## See also

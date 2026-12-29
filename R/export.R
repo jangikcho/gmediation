@@ -3,15 +3,13 @@
 #' Write the gmediate summary tables to one Excel workbook
 #'
 #' @param tables named list of data frames.
-#' @param table_out length-2 character vector: "true"/"false", then folder.
+#' @param table_out `NULL` (no output, the default of gmediate()) or a
+#'   length-2 character vector: "true", then the folder to write to.
+#' @return the path of the workbook written, invisibly, or `NULL`.
 #' @noRd
 gm_write_tables_xlsx <- function(tables, table_out) {
-  if (table_out[1] != "true") return(invisible(NULL))
-  if (nchar(table_out[2]) == 0) {
-    warning("Please specify a folder in table_out[2] to save the output files.",
-            call. = FALSE)
-    return(invisible(NULL))
-  }
+  dir <- gs_output_dir(table_out, "table_out[2]", "to save the output files")
+  if (is.null(dir)) return(invisible(NULL))
   sheets <- list(
     "Individual Path" = tables$indiv.path,
     "Total Effect" = tables$total.path,
@@ -21,9 +19,9 @@ gm_write_tables_xlsx <- function(tables, table_out) {
     "Prop First Stage" = tables$prop.first.path,
     "Prop Second Stage" = tables$prop.second.path
   )
-  if (!dir.exists(table_out[2])) dir.create(table_out[2], recursive = TRUE, showWarnings = FALSE)
-  writexl::write_xlsx(sheets, path = file.path(table_out[2], "gmediate_summary_tables.xlsx"))
-  invisible(NULL)
+  path <- file.path(dir, "gmediate_summary_tables.xlsx")
+  writexl::write_xlsx(sheets, path = path)
+  invisible(path)
 }
 
 # Formula of a fitted model; glm.nb() fits do not store it, so fall back to
@@ -57,12 +55,13 @@ gm_model_fit_summary <- function(fit, spec) {
 
 # ---- gmedsens exports --------------------------------------------------------
 
-# Output folder requested through plot_out / table_out (c("true", folder)):
-# the folder (created if needed), or NULL when no output is requested or no
-# folder was given.
+# Output folder requested through plot_out / table_out. The default NULL (or
+# c("false", ...)) writes nothing; c("true", folder) writes to `folder`, which
+# is created if needed. There is no default folder: when "true" is given
+# without one, a warning is issued and nothing is written.
 gs_output_dir <- function(out, arg, what) {
   if (!identical(out[1], "true")) return(NULL)
-  if (nchar(out[2]) == 0) {
+  if (length(out) < 2 || is.na(out[2]) || nchar(out[2]) == 0) {
     warning("Please specify a folder in ", arg, " ", what, call. = FALSE)
     return(NULL)
   }

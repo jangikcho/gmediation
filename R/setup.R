@@ -291,24 +291,19 @@ gm_check_args <- function(scale, boots, CIPCT, decomp, refmult, xcorrv) {
   invisible(TRUE)
 }
 
-#' Seed the random number generator and restore the user's state afterwards
+#' Seed the random number generator for the duration of the calling function
 #'
-#' Call as `on.exit(gm_set_seed(seed), add = TRUE)`-style: the returned
-#' function restores `.Random.seed` as it was before the call.
-#' @return a function that restores the previous random number state.
+#' Uses [withr::local_seed()], which sets the seed and puts the user's random
+#' number state back when the calling function exits. Call it once near the
+#' top of the exported function; nothing is written to the global
+#' environment by this package.
+#' @param seed seed value; `NULL` leaves the random number generator alone.
+#' @param .local_envir frame of the calling function (the default).
 #' @noRd
-gm_set_seed <- function(seed) {
-  env <- globalenv()
-  had <- exists(".Random.seed", envir = env, inherits = FALSE)
-  old <- if (had) get(".Random.seed", envir = env, inherits = FALSE)
-  set.seed(seed)
-  function() {
-    if (had) {
-      assign(".Random.seed", old, envir = env)
-    } else if (exists(".Random.seed", envir = env, inherits = FALSE)) {
-      rm(".Random.seed", envir = env)
-    }
-  }
+gm_set_seed <- function(seed, .local_envir = parent.frame()) {
+  force(.local_envir)
+  if (!is.null(seed)) withr::local_seed(seed, .local_envir = .local_envir)
+  invisible(NULL)
 }
 
 #' Normalise the reference-group argument

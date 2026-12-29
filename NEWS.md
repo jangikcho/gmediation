@@ -1,3 +1,20 @@
+# gmediation 2.0.1
+
+Changes made in response to the CRAN review of 2.0.0.
+
+* `gmedsens()` no longer prints its report with `print()`. The report is now
+  issued with `message()`, so it can be silenced with `print_report = FALSE`
+  or `suppressMessages()`. `print()` of a `"gmedsens"` object is unchanged.
+* The arguments `plot_out` and `table_out` have no default folder any more:
+  they default to `NULL` (nothing is written). Use `c("true", folder)` to
+  save files, for example `c("true", tempdir())`; the old default
+  `c("false", "")` is still accepted.
+* The package no longer assigns into the global environment. The random
+  number state is saved and restored with `withr::local_seed()` (new import:
+  withr) instead of by editing `.Random.seed`.
+* The Description field cites Albert et al. (2019)
+  <doi:10.1177/0962280218776483>, the paper describing the method.
+
 # gmediation 2.0.0
 
 This release adds sensitivity analysis, reorganises the code, and fixes
@@ -9,8 +26,8 @@ several bugs. It supersedes version 0.1.1, which was archived in 2020.
   effects from `gmediate()` to assumed correlations between the residuals of
   non-identifiable paths. It writes tables (CSV) and plots (PDF) and returns
   the results as an object of class `"gmedsens"` with `print()` and `plot()`
-  methods. Its report, which says where the files were written, is always
-  printed; use `print_report = FALSE` to suppress it.
+  methods. Its report, which says where the files were written, is shown as
+  a message; use `print_report = FALSE` to suppress it.
 * `gmediate()` now returns an object of class `"gmediate"` with a `print()`
   method; assigning the result no longer prints it.
 * `gmediate()` gains `table_out` and `gmedsens()` gains `plot_out` and

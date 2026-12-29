@@ -171,20 +171,32 @@ test_that("gm_check_args validates scalar arguments", {
 })
 
 test_that("gm_set_seed seeds the generator and restores the previous state", {
+  f <- function(seed) {
+    gmediation:::gm_set_seed(seed)
+    runif(1)
+  }
   set.seed(99)
   before <- .Random.seed
-  restore <- gmediation:::gm_set_seed(1)
-  x <- runif(1)
-  restore()
+  x <- f(1)
   expect_identical(.Random.seed, before)
   set.seed(1)
   expect_equal(x, runif(1))
 
-  # no seed existed before: it is removed again
-  rm(".Random.seed", envir = globalenv())
-  restore <- gmediation:::gm_set_seed(1)
-  restore()
-  expect_false(exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+  # a NULL seed leaves the generator alone
+  set.seed(5)
+  y <- f(NULL)
+  set.seed(5)
+  expect_equal(y, runif(1))
+})
+
+test_that("the package never assigns into the global environment", {
+  # installed packages keep their R code in a database, so check the sources
+  # when they are available (devtools::test() and R CMD check from a checkout)
+  r_dir <- testthat::test_path("..", "..", "R")
+  skip_if_not(dir.exists(r_dir))
+  code <- unlist(lapply(list.files(r_dir, pattern = "[.]R$", full.names = TRUE), readLines))
+  code <- code[!grepl("^\\s*#", code)]
+  expect_false(any(grepl("globalenv\\(\\)|\\.GlobalEnv|<<-", code)))
 })
 
 test_that("gm_normalise_ref treats NULL as the entire sample", {

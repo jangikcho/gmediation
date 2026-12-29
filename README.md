@@ -65,9 +65,10 @@ gmedsens(data = dental, model.m1 = list(model.m11),
          plot_out = c("true", out_dir), table_out = c("true", out_dir))
 ```
 
-Unlike `gmediate()`, `gmedsens()` prints its report when it finishes even if
-you assign the result: it lists the CSV tables and the PDF that were written
-and where. Add `print_report = FALSE` to suppress it. The returned object
+Unlike `gmediate()`, `gmedsens()` shows its report (as a message) when it
+finishes even if you assign the result: it lists the CSV tables and the PDF
+that were written and where. Add `print_report = FALSE` or use
+`suppressMessages()` to suppress it. The returned object
 holds the tables (`path`, `first.stage`, `second.stage`) and can be redrawn with
 `plot()`.
 

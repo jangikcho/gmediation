@@ -119,14 +119,34 @@ test_that("missing values outside the model variables do not drop observations",
   expect_equal(res$settings$n, nrow(na.omit(dental)))
 })
 
-test_that("gmedsens prints its report even when the result is assigned", {
+test_that("gmedsens shows its report as a message that can be suppressed", {
   m <- bin_models()
-  d <- file.path(tempdir(), "gs_report")
-  out <- capture.output(res <- gmedsens(
-    dental, m$m1, m$m2, m$y, expos = c("ses", 1), seed = 1, boots = 3, xcorrv = 0,
-    refmult = 1, decomp = 1, deltsi = 0.5, table_out = c("true", d)))
+  d <- file.path(tempfile(), "gs_report")
+  on.exit(unlink(dirname(d), recursive = TRUE), add = TRUE)
+  call_gs <- function(...) {
+    gmedsens(dental, m$m1, m$m2, m$y, expos = c("ses", 1), seed = 1, boots = 3,
+             xcorrv = 0, refmult = 1, decomp = 1, deltsi = 0.5, ...)
+  }
+  # nothing goes to standard output; the report is a message
+  expect_silent_stdout <- capture.output(
+    msg <- testthat::capture_messages(res <- call_gs(table_out = c("true", d))))
+  expect_length(expect_silent_stdout, 0)
+  msg <- paste(msg, collapse = "")
   expect_s3_class(res, "gmedsens")
-  expect_true(any(grepl("Exposure", out)))
-  expect_true(any(grepl("Tables saved to", out)))
-  expect_true(any(grepl(basename(d), out, fixed = TRUE)))
+  expect_true(grepl("Exposure", msg))
+  expect_true(grepl("Tables saved to", msg))
+  expect_true(grepl(basename(d), msg, fixed = TRUE))
+  # and can be silenced in both ways
+  expect_silent(suppressMessages(call_gs()))
+  expect_silent(call_gs(print_report = FALSE))
+})
+
+test_that("no output is written unless a folder is requested", {
+  m <- bin_models()
+  before <- list.files(getwd(), recursive = TRUE)
+  res <- run_gmedsens(m)
+  expect_length(res$files, 0)
+  expect_identical(list.files(getwd(), recursive = TRUE), before)
+  expect_null(gmediation:::gs_output_dir(NULL, "plot_out[2]", "x"))
+  expect_null(gmediation:::gs_output_dir(c("false", ""), "plot_out[2]", "x"))
 })

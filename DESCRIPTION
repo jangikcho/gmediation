@@ -1,7 +1,7 @@
 Package: gmediation
 Type: Package
 Title: Mediation Analysis for Multiple and Multi-Stage Mediators
-Version: 2.0.0
+Version: 2.0.1
 Authors@R: c(
     person("Jang Ik", "Cho", email = "cho.jangik@gmail.com", role = c("aut", "cre")),
     person("Jeffrey", "Albert", email = "jma13@case.edu", role = "aut"),
@@ -18,7 +18,9 @@ Description: Conducts causal mediation and path analysis for multiple
     that evaluates the robustness of path effect estimates to a range of
     assumed correlations between residuals of non-identifiable paths. Both
     functions default to using the entire (complete case) sample as the
-    reference group unless a different reference group is specified.
+    reference group unless a different reference group is specified. The
+    method implemented in gmediate() is described in Albert et al. (2019)
+    <doi:10.1177/0962280218776483>.
 License: GPL-2 | GPL-3
 URL: https://github.com/jangikcho/gmediation
 BugReports: https://github.com/jangikcho/gmediation/issues
@@ -34,7 +36,8 @@ Imports:
     writexl,
     grDevices,
     utils,
-    stats
+    stats,
+    withr
 Suggests:
     knitr,
     mediation,

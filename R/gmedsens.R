@@ -26,9 +26,10 @@
 #'
 #' \code{gmedsens} returns an object of class \code{"gmedsens"} holding the
 #' sensitivity tables and curves. The report (which files were written and
-#' where, and the settings used) is printed when the analysis finishes, even
-#' when the result is assigned to an object, unless \code{print_report =
-#' FALSE}; use \code{print()} to show it again and \code{plot()} to draw the
+#' where, and the settings used) is shown as a message when the analysis
+#' finishes, even when the result is assigned to an object, unless
+#' \code{print_report = FALSE} or the message is suppressed; use
+#' \code{print()} to show it again and \code{plot()} to draw the
 #' sensitivity plots. When \code{plot_out[1] =
 #' "true"} all sensitivity plots are also written to a single PDF in the
 #' directory given in \code{plot_out[2]}, and, when \code{table_out[1] =
@@ -51,7 +52,9 @@
 #'   variable name", c(reference group value))}.
 #' @param refmult numeric multiplier used to increase the number of Monte
 #'   Carlo draws taken from the reference group, to reduce Monte Carlo error.
-#' @param seed seed used to generate bootstrap samples.
+#' @param seed seed used to generate bootstrap samples. The state of the
+#'   random number generator is restored when the function returns; use
+#'   \code{NULL} to leave the generator untouched.
 #' @param boots number of bootstrap samples to generate.
 #' @param cluster the cluster variable used for cluster bootstrap resampling,
 #'   if applicable. Default is \code{NULL} (individual-level resampling).
@@ -84,26 +87,28 @@
 #'   sensitivity tables.
 #' @param rows_per_page maximum number of table rows to display per printed
 #'   page/table when results span many rows.
-#' @param plot_out a length-2 character vector controlling whether the
-#'   sensitivity plots are written to disk. The first element is
-#'   \code{"true"} or \code{"false"} (the default), and the second is the
-#'   directory in which to write the PDF \code{gmedsens_all_plots.pdf}
-#'   (created if it does not exist) when the first element is \code{"true"}.
-#'   The PDF contains the plots for every pair of assumption variables
+#' @param plot_out controls whether the sensitivity plots are written to
+#'   disk. The default, \code{NULL}, writes nothing. To save the plots, give a
+#'   length-2 character vector \code{c("true", folder)}: the PDF
+#'   \code{gmedsens_all_plots.pdf} is written to \code{folder} (created if it
+#'   does not exist). No default folder is used; for example
+#'   \code{plot_out = c("true", tempdir())}. The PDF contains the plots for every pair of assumption variables
 #'   evaluated. If the Cairo graphics device is unavailable, a standard PDF
 #'   device is used instead (in which case arrow glyphs in plot titles may
 #'   render as dots).
-#' @param table_out a length-2 character vector controlling whether the
-#'   sensitivity summary tables are written to disk. The first element is
-#'   \code{"true"} or \code{"false"} (the default), and the second is the
-#'   directory (created if it does not exist) in which to write the CSV files
+#' @param table_out controls whether the sensitivity summary tables are written
+#'   to disk. The default, \code{NULL}, writes nothing. To save the tables,
+#'   give a length-2 character vector \code{c("true", folder)}: the CSV files
+#'   are written to \code{folder} (created if it does not exist), namely
 #'   \code{gmedsens_pathspec_out.csv}, \code{gmedsens_firststage_out.csv} and
 #'   \code{gmedsens_secondstage_out.csv}. When several pairs of assumption
 #'   variables are evaluated (\code{assumvars = "ALL"}), the files contain the
 #'   results for every pair, identified by the \code{Rho.Between} column.
-#' @param print_report print the report when the analysis finishes (default
-#'   \code{TRUE}). It lists the output files and their location, so it is shown
-#'   even when the result is assigned. Use \code{FALSE} to suppress it.
+#' @param print_report show the report when the analysis finishes (default
+#'   \code{TRUE}). The report lists the output files and their location and
+#'   is issued as a message, so it appears even when the result is assigned
+#'   and can be silenced with \code{print_report = FALSE} or
+#'   \code{suppressMessages()}.
 #' @param maxcnt smallest upper limit of the counts summed to obtain the
 #'   expected value of a Poisson or negative-binomial outcome. The limit is
 #'   increased automatically when the predicted means need larger counts
@@ -167,8 +172,8 @@ gmedsens <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sam
                      decomp = 2, CIPCT = 95, xcorrv = c(-0.9, 0, 0.5, 0.9),
                      scale = "MeanDiff", deltsi = 0.05, tol = 0.0001, tolx = 0.0001,
                      assumvars = "ALL", g = 1, n_rows = 1, n_cols = 1, ndig = 4,
-                     rows_per_page = 16, plot_out = c("false", ""),
-                     table_out = c("false", ""), maxcnt = 100,
+                     rows_per_page = 16, plot_out = NULL,
+                     table_out = NULL, maxcnt = 100,
                      print_report = TRUE) {
   envir <- parent.frame()
 
@@ -189,8 +194,7 @@ gmedsens <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sam
     g <- 1
   }
 
-  restore_seed <- gm_set_seed(seed)
-  on.exit(restore_seed(), add = TRUE)
+  gm_set_seed(seed)
 
   spec <- gm_model_spec(model.y, model.m1, model.m2, n1, n2)
   gm_check_spec(spec, expos)
@@ -241,6 +245,8 @@ gmedsens <- function(data, model.m1, model.m2, model.y, expos, ref = "entire sam
          files = files),
     class = "gmedsens"
   )
-  if (isTRUE(print_report)) print(result)
+  if (isTRUE(print_report)) {
+    message(paste(utils::capture.output(print(result)), collapse = "\n"))
+  }
   invisible(result)
 }

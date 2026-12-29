@@ -28,8 +28,8 @@ gmedsens(
   n_cols = 1,
   ndig = 4,
   rows_per_page = 16,
-  plot_out = c("false", ""),
-  table_out = c("false", ""),
+  plot_out = NULL,
+  table_out = NULL,
   maxcnt = 100,
   print_report = TRUE
 )
@@ -58,7 +58,9 @@ variable name", c(reference group value))}.}
 \item{refmult}{numeric multiplier used to increase the number of Monte
 Carlo draws taken from the reference group, to reduce Monte Carlo error.}
 
-\item{seed}{seed used to generate bootstrap samples.}
+\item{seed}{seed used to generate bootstrap samples. The state of the
+random number generator is restored when the function returns; use
+\code{NULL} to leave the generator untouched.}
 
 \item{boots}{number of bootstrap samples to generate.}
 
@@ -107,20 +109,20 @@ sensitivity tables.}
 \item{rows_per_page}{maximum number of table rows to display per printed
 page/table when results span many rows.}
 
-\item{plot_out}{a length-2 character vector controlling whether the
-sensitivity plots are written to disk. The first element is
-\code{"true"} or \code{"false"} (the default), and the second is the
-directory in which to write the PDF \code{gmedsens_all_plots.pdf}
-(created if it does not exist) when the first element is \code{"true"}.
-The PDF contains the plots for every pair of assumption variables
+\item{plot_out}{controls whether the sensitivity plots are written to
+disk. The default, \code{NULL}, writes nothing. To save the plots, give a
+length-2 character vector \code{c("true", folder)}: the PDF
+\code{gmedsens_all_plots.pdf} is written to \code{folder} (created if it
+does not exist). No default folder is used; for example
+\code{plot_out = c("true", tempdir())}. The PDF contains the plots for every pair of assumption variables
 evaluated. If the Cairo graphics device is unavailable, a standard PDF
 device is used instead (in which case arrow glyphs in plot titles may
 render as dots).}
 
-\item{table_out}{a length-2 character vector controlling whether the
-sensitivity summary tables are written to disk. The first element is
-\code{"true"} or \code{"false"} (the default), and the second is the
-directory (created if it does not exist) in which to write the CSV files
+\item{table_out}{controls whether the sensitivity summary tables are written
+to disk. The default, \code{NULL}, writes nothing. To save the tables,
+give a length-2 character vector \code{c("true", folder)}: the CSV files
+are written to \code{folder} (created if it does not exist), namely
 \code{gmedsens_pathspec_out.csv}, \code{gmedsens_firststage_out.csv} and
 \code{gmedsens_secondstage_out.csv}. When several pairs of assumption
 variables are evaluated (\code{assumvars = "ALL"}), the files contain the
@@ -131,9 +133,11 @@ expected value of a Poisson or negative-binomial outcome. The limit is
 increased automatically when the predicted means need larger counts
 (for example a mean of 200), so the default rarely needs changing.}
 
-\item{print_report}{print the report when the analysis finishes (default
-\code{TRUE}). It lists the output files and their location, so it is shown
-even when the result is assigned. Use \code{FALSE} to suppress it.}
+\item{print_report}{show the report when the analysis finishes (default
+\code{TRUE}). The report lists the output files and their location and
+is issued as a message, so it appears even when the result is assigned
+and can be silenced with \code{print_report = FALSE} or
+\code{suppressMessages()}.}
 }
 \value{
 An object of class \code{"gmedsens"}, a list with elements
@@ -182,9 +186,10 @@ group variable name and value(s).
 
 \code{gmedsens} returns an object of class \code{"gmedsens"} holding the
 sensitivity tables and curves. The report (which files were written and
-where, and the settings used) is printed when the analysis finishes, even
-when the result is assigned to an object, unless \code{print_report =
-FALSE}; use \code{print()} to show it again and \code{plot()} to draw the
+where, and the settings used) is shown as a message when the analysis
+finishes, even when the result is assigned to an object, unless
+\code{print_report = FALSE} or the message is suppressed; use
+\code{print()} to show it again and \code{plot()} to draw the
 sensitivity plots. When \code{plot_out[1] =
 "true"} all sensitivity plots are also written to a single PDF in the
 directory given in \code{plot_out[2]}, and, when \code{table_out[1] =

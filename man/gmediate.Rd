@@ -19,7 +19,7 @@ gmediate(
   scale = "MeanDiff",
   CIPCT = 95,
   decomp = 2,
-  table_out = c("false", "")
+  table_out = NULL
 )
 }
 \arguments{
@@ -46,7 +46,9 @@ variable name", c(reference group value))}.}
 \item{refmult}{numeric multiplier used to increase the number of Monte
 Carlo draws taken from the reference group, to reduce Monte Carlo error.}
 
-\item{seed}{seed used to generate bootstrap samples.}
+\item{seed}{seed used to generate bootstrap samples. The state of the
+random number generator is restored when the function returns; use
+\code{NULL} to leave the generator untouched.}
 
 \item{boots}{number of bootstrap samples to generate.}
 
@@ -72,11 +74,12 @@ decompositions of the total exposure effect is used to define path
 effects; the ordering of mediators in the specified models also
 generally affects the decomposition.}
 
-\item{table_out}{a length-2 character vector controlling whether the
-summary tables are written to disk. The first element is \code{"true"}
-or \code{"false"} (the default), and the second is the directory in
-which to write the Excel workbook \code{gmediate_summary_tables.xlsx}
-(created if it does not exist) when the first element is \code{"true"}.}
+\item{table_out}{controls whether the summary tables are written to disk.
+The default, \code{NULL}, writes nothing. To save the tables, give a
+length-2 character vector \code{c("true", folder)}: the Excel workbook
+\code{gmediate_summary_tables.xlsx} is written to \code{folder}
+(created if it does not exist). No default folder is used; for example
+\code{table_out = c("true", tempdir())}.}
 }
 \value{
 An object of class \code{"gmediate"}: a list with the following

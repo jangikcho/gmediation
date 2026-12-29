@@ -1,5 +1,24 @@
 # CRAN comments
 
+## Version 2.0.1: response to the review of 2.0.0
+
+2.0.0 was reviewed by the CRAN team; this version addresses each point.
+
+* Console output (`R/gmedsens.R`): the report of `gmedsens()` is now issued
+  with `message()` instead of `print()`, and can be suppressed with
+  `print_report = FALSE` or `suppressMessages()`. `print()` methods still use
+  `cat()`.
+* Files in the user's filespace (`R/export.R`): `plot_out` and `table_out`
+  now default to `NULL`; no default path is used and nothing is written unless
+  the user supplies a folder. Examples, vignettes and tests write only to
+  `tempdir()` (or a temporary folder that is removed afterwards).
+* Global environment (`R/setup.R`): the package no longer assigns into
+  `.GlobalEnv` or edits `.Random.seed`; the seed is set and restored with
+  `withr::local_seed()`.
+* The Description field now cites Albert et al. (2019)
+  <doi:10.1177/0962280218776483>. The sensitivity analysis implemented in
+  `gmedsens()` has no published reference yet.
+
 ## Resubmission after archival
 
 `gmediation` (version 0.1.1) was archived on 2020-05-19 because check
